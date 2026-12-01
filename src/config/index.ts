@@ -24,7 +24,8 @@ export default {
     email: process.env.SENDER_EMAIL,
     name: process.env.SENDER_NAME
   },
-  adminEmail: process.env.ADMIN_EMAIL || 'core.rashed@gmail.com',
+  adminEmail: process.env.ADMIN_EMAIL || 'admin@qrmonitor.app',
+  contactEmail: process.env.CONTACT_EMAIL || 'contact@qrmonitor.app',
   allowedOrigins: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : [
     'http://localhost:3000',
     'http://localhost:4000',

@@ -1,4 +1,5 @@
 import emailSender from "@utils/emailSender";
+import config from "@config/index";
 
 const sendContactMessage = async (payload: {
     firstName: string;
@@ -9,7 +10,7 @@ const sendContactMessage = async (payload: {
     const { firstName, lastName, email, message } = payload;
     const fullName = `${firstName} ${lastName}`;
 
-    // 1. Send Notification to Admin (support@qrmonitor.com)
+    // 1. Send notification to the contact address
     const adminHtmlContent = `
     <div style="font-family: sans-serif; padding: 20px;">
       <h2>New Contact Form Submission</h2>
@@ -26,15 +27,15 @@ const sendContactMessage = async (payload: {
     // 'from' must be a verified sender.
     // The 'emailSender' util uses config.emailSender.email as 'from'.
     // We can't change 'from' dynamically to user's email if it's not verified.
-    // So we send TO support@qrmonitor.com.
+    // So we send TO the contact address.
     await emailSender(
-        "support@qrmonitor.app",
+        config.contactEmail,
         `Contact Form: ${fullName}`,
         message,
         adminHtmlContent
     );
 
-    // 2. Send Auto-Reply to User FROM support@qrmonitor.com
+    // 2. Send auto-reply to user
     const userHtmlContent = `
     <div style="font-family: 'Segoe UI', sans-serif; max-width: 600px; margin: auto; padding: 20px; color: #333;">
       <h2 style="color: #6d28d9;">Thanks for contacting us!</h2>
