@@ -8,7 +8,7 @@ import notFoundHandler from "@middleware/notFoundHandler"
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from "./swagger"
 import helmet from "helmet"
-import { rateLimit } from "express-rate-limit"
+import { globalLimiter } from "@middleware/rateLimiters"
 import config from "./config"
 import prisma from "@utils/prisma"
 
@@ -35,14 +35,7 @@ app.use(cors({
 }))
 
 // Global Rate Limiting
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  limit: 100, // Limit each IP to 100 requests per `window`
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
-  message: "Too many requests from this IP, please try again after 15 minutes"
-})
-app.use(limiter)
+app.use(globalLimiter)
 
 // Parser 
 app.use(express.json())

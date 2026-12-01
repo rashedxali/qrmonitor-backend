@@ -4,6 +4,7 @@ import { UserRole } from "@prisma/client";
 import auth from "@middleware/auth";
 import validateRequest from "@middleware/validationRequest";
 import { AuthValidation } from "./auth.validation";
+import { loginLimiter, otpLimiter } from "@middleware/rateLimiters";
 const router = express.Router();
 /**
  * @swagger
@@ -36,7 +37,7 @@ const router = express.Router();
  *       401:
  *         description: Invalid credentials
  */
-router.post("/login", validateRequest(AuthValidation.loginSchema), AuthController.loginUser);
+router.post("/login", loginLimiter, validateRequest(AuthValidation.loginSchema), AuthController.loginUser);
 
 
 router.post("/refresh-token", AuthController.refreshToken);
@@ -47,18 +48,21 @@ router.post(
 );
 router.post(
   "/forgot-password",
+  otpLimiter,
   validateRequest(AuthValidation.forgotPasswordSchema),
   AuthController.forgotPassword
 );
-router.post("/verify-email", AuthController.verifyOtp);
-router.post("/resend-otp", AuthController.resendOtp);
+router.post("/verify-email", otpLimiter, AuthController.verifyOtp);
+router.post("/resend-otp", otpLimiter, AuthController.resendOtp);
 router.post(
   "/check-reset-otp",
+  otpLimiter,
   validateRequest(AuthValidation.checkResetOtpSchema),
   AuthController.checkResetOtp
 );
 router.post(
   "/reset-password",
+  otpLimiter,
   validateRequest(AuthValidation.resetPasswordSchema),
   AuthController.resetPassword
 );
