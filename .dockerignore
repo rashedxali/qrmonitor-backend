@@ -1,0 +1,9 @@
+.git
+.github
+.vercel
+.vscode
+.env*
+node_modules
+dist
+logs
+deploy

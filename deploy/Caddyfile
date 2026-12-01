@@ -1,0 +1,4 @@
+api.qrmonitor.app {
+	encode gzip
+	reverse_proxy api:4000
+}

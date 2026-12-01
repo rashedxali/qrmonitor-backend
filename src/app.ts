@@ -10,8 +10,22 @@ import { swaggerSpec } from "./swagger"
 import helmet from "helmet"
 import { rateLimit } from "express-rate-limit"
 import config from "./config"
+import prisma from "@utils/prisma"
 
 const app: Application = express()
+
+// Exactly one reverse proxy (Caddy) sits in front of the app
+app.set('trust proxy', 1)
+
+// Health check, registered before the rate limiter; verifies database access
+app.get("/health", async (_req: Request, res: Response) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`
+    res.json({ status: "ok" })
+  } catch {
+    res.status(503).json({ status: "unavailable" })
+  }
+})
 
 // Security Middleware
 app.use(helmet())
