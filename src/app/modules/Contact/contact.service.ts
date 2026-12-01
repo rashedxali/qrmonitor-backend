@@ -23,7 +23,7 @@ const sendContactMessage = async (payload: {
   `;
 
     // We send this TO the support email, appearing to come FROM the user (or system on behalf of user)
-    // Since we use SendGrid/SMTP, 'from' must be a verified sender.
+    // 'from' must be a verified sender.
     // The 'emailSender' util uses config.emailSender.email as 'from'.
     // We can't change 'from' dynamically to user's email if it's not verified.
     // So we send TO support@qrmonitor.com.
